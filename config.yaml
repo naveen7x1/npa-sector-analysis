@@ -1,0 +1,33 @@
+# Central settings. Change things here instead of editing code.
+
+# Sector labels. They must match the `sector` column in your CSV files exactly.
+# These follow the category names RBI uses in the Financial Stability Report
+# (Agriculture, Industry, Services, Personal Loans). RBI also has an "Others"
+# bucket; leave it out unless you decide to model it.
+sectors: [Agriculture, Industry, Services, Personal Loans]
+
+# Convention used in this project: year = calendar year in which the fiscal year ends.
+# Example: FY2024-25 (ending March 2025) -> 2025. Data points are March values.
+covid_years: [2020, 2021]
+
+# Known classification breaks. These are flagged in the data checks, not removed.
+# VERIFY each one against the RBI source before relying on it.
+known_breaks:
+  - sector: Agriculture
+    year: 2025
+    note: "RBI bulletin note: from May 2024 a bank reclassified a category of agricultural loans as gold-jewellery loans under retail. Verify exact timing and size."
+  - sector: Personal Loans
+    year: 2025
+    note: "Mirror of the agriculture break above."
+  - sector: All
+    year: 2024
+    note: "FSR (Dec 2024) warns that data may not be comparable to periods before a bank merger. Verify which merger and from which date; consider a dummy or dropping the break year."
+
+# Default model settings (the dashboard and run_analysis.py start from these).
+defaults:
+  lag: 2
+  outcome: gnpa_ratio
+  controls: [gdp_growth, repo_rate]
+
+# A year-on-year credit change larger than this (in %) is flagged as a possible break.
+jump_threshold_pct: 40
